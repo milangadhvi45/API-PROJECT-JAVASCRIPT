@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body{
+        background-color: rgb(78, 70, 70);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .container{
+        background-color: white;
+        align-items: center;
+        text-align: center;
+        margin: 280px 50px;
+        border-radius: 10px;
+        padding: 15px 15px;
+    }
+    #fatchjoke{
+        background-color: yellow;
+        padding: 5px 15px;
+        border-radius: 15px;
+        margin: 15px 15px;
+        border: none;
+    }
+ 
+   
+</style>
+</head>
+<body>
+
+    <div class="container">
+   <h1 id="h1">Welcome To Dad Jokes!</h1>
+   <section class="api_body"></section>
+   <button id="fatchjoke">get another joke</button>
+    </div>
+   <script>
+const apibody = document.querySelector('.api_body');
+
+//const apiurl = "https://jsonplaceholder.typicode.com/posts/1"
+const apiurl = "https://icanhazdadjoke.com/";
+
+//async function  fatchdata() {
+    const fatchdata = async() => {
+    try{
+    const res = await fetch(apiurl,{
+        headers : { 
+            Accept : 'application/json'}
+    });
+    const data = await res.json();
+    console.log(data.joke);
+    apibody.innerHTML = data.joke
+}catch(error){
+    apibody.innerHTML = error;
+console.log(error);
+
+}
+
+
+}
+
+fatchdata()
+
+document.getElementById('fatchjoke').addEventListener('click',fatchdata);
+   </script> 
+</body>
+</html>
